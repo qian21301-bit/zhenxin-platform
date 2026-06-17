@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>臻芯智药 · 扫码访问</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<nav class="navbar"><div class="container nav-container">
+<div class="nav-logo"><div class="nav-logo-icon">臻</div><span>臻芯智药</span></div>
+<div class="nav-links">
+<a href="index.html">首页</a><a href="mall.html">商城</a><a href="qr.html" class="active">扫码访问</a>
+</div><button class="nav-toggle"><span></span><span></span><span></span></button></div></nav>
+<section class="qr-page">
+<div class="qr-card">
+<div class="qr-title"><i class="fas fa-qrcode" style="color:var(--secondary)"></i> 扫码访问平台</div>
+<p class="qr-desc">使用手机扫描二维码，随时随地访问臻芯智药平台</p>
+<div class="qr-box" id="qrcode"></div>
+<div class="qr-url" id="currentUrl">正在检测地址...</div>
+<button class="qr-btn" id="copyUrlBtn"><i class="fas fa-copy"></i> 复制链接</button>
+<div class="qr-steps">
+<div class="qr-step"><span class="qr-step-num">1</span> 打开手机相机或扫码工具</div>
+<div class="qr-step"><span class="qr-step-num">2</span> 扫描上方二维码</div>
+<div class="qr-step"><span class="qr-step-num">3</span> 立即体验臻芯智药平台</div>
+</div></div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/main.js"></script>
+<script>setTimeout(function(){var u=window.location.href;document.getElementById("currentUrl").textContent=u;if(typeof generateQR!=="undefined"){generateQR(u,"qrcode")}else{new QRCode(document.getElementById("qrcode"),{text:u,width:180,height:180,colorDark:"#0a1628",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}},500)</script>
+</body></html>

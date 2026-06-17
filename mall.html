@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>臻芯智药 · 服务商城 | 中药研发全链路服务平台</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.mall-hero{background:linear-gradient(135deg,#0a1628 0%,#0f1f3d 100%);padding:140px 0 80px;text-align:center;border-bottom:1px solid rgba(0,212,255,0.08)}
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:40px}
+.product-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--radius);padding:28px;transition:var(--transition);position:relative}
+.product-card:hover{border-color:var(--card-border-hover);transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.product-cat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--secondary);margin-bottom:8px}
+.product-name{font-size:18px;font-weight:700;margin-bottom:8px}
+.product-desc{font-size:14px;color:var(--text-muted);line-height:1.6;margin-bottom:16px}
+.product-price{font-size:28px;font-weight:900;color:var(--gold);margin-bottom:16px}
+.product-price span{font-size:14px;font-weight:400;color:var(--text-muted)}
+.cart-panel{position:fixed;top:0;right:-400px;width:380px;height:100vh;background:var(--primary-light);border-left:1px solid var(--card-border);z-index:2000;transition:var(--transition);padding:24px;overflow-y:auto;max-width:100vw}
+.cart-panel.open{right:0}
+.cart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--card-border)}
+.cart-items{display:flex;flex-direction:column;gap:12px}
+.cart-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(0,0,0,0.2);border-radius:var(--radius-sm)}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:600}
+.cart-item-price{font-size:12px;color:var(--text-muted)}
+.cart-item-qty{display:flex;align-items:center;gap:8px}
+.qty-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--card-border);background:transparent;color:var(--text);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.qty-btn:hover{background:var(--secondary-dim);border-color:var(--secondary)}
+.cart-remove{color:var(--danger);cursor:pointer;background:none;border:none;font-size:14px}
+.cart-total{padding:16px 0;border-top:1px solid var(--card-border);margin-top:16px;display:flex;justify-content:space-between;align-items:center}
+.cart-total-num{font-size:24px;font-weight:900;color:var(--gold)}
+.empty-cart{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-cart i{font-size:48px;margin-bottom:16px;opacity:0.3}
+.notification{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card-bg);border:1px solid var(--secondary);color:var(--text);padding:12px 24px;border-radius:var(--radius-sm);z-index:3000;opacity:0;transition:var(--transition);font-size:14px}
+.notification.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.cart-count{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--danger);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700;display:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1999;display:none}
+.overlay.show{display:block}
+</style></head><body><!-- Navbar -->
+<nav class="navbar"><div class="container nav-container">
+<div class="nav-logo"><div class="nav-logo-icon">臻</div><span>臻芯智药</span></div>
+<div class="nav-links">
+<a href="index.html">首页</a><a href="mall.html" class="active">商城</a><a href="qr.html" class="nav-cta"><i class="fas fa-qrcode"></i> 扫码访问</a>
+</div><button class="nav-toggle" aria-label="菜单"><span></span><span></span><span></span></button></div></nav>
+<div class="mobile-menu"><a href="index.html">首页</a><a href="mall.html">商城</a><a href="qr.html">扫码访问</a></div>
+<div style="position:fixed;top:18px;right:100px;z-index:1001;cursor:pointer" id="cartToggle">
+<i class="fas fa-shopping-cart" style="font-size:22px;color:var(--text-secondary)"></i>
+<span class="cart-count" style="position:absolute;top:-8px;right:-8px">0</span></div>
+<div class="overlay" id="cartOverlay"></div>
+<div class="cart-panel" id="cartPanel">
+<div class="cart-header"><h3 style="font-size:18px;font-weight:700">购物车</h3><button class="cart-close" style="background:none;border:none;color:var(--text-muted);font-size:20px;cursor:pointer"><i class="fas fa-times"></i></button></div>
+<div class="cart-items" id="cartItems"><div class="empty-cart"><i class="fas fa-shopping-cart"></i><p>购物车是空的</p></div></div>
+<div class="cart-total"><span>合计</span><span class="cart-total-num" id="cartTotal">¥0</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px" id="checkoutBtn"><i class="fas fa-credit-card"></i> 提交订单</button>
+</div>
+<section class="mall-hero"><div class="container">
+<span class="section-tag"><i class="fas fa-store"></i> 服务商城</span>
+<h1 style="font-size:42px;font-weight:900;margin-bottom:16px">全链路研发<span class="highlight">服务商城</span></h1>
+<p style="font-size:18px;color:var(--text-secondary);max-width:600px;margin:0 auto;line-height:1.7">从AI虚拟筛选到IND申报辅助，为中药创新药研发提供一站式数智化服务</p>
+</div></section>
+<section class="section"><div class="container">
+<h2 style="font-size:24px;font-weight:800;margin-top:50px;margin-bottom:8px">AI虚拟筛选</h2>
+<p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">AI虚拟筛选服务列表</p>
+<div class="product-grid">
+<div class="product-card">
+<div class="product-cat">AI虚拟筛选</div>
+<div class="product-name">多组分-靶点批量筛选</div>
+<div class="product-desc">基于中药化学成分库和网络药理学算法，同步完成上万种成分的靶点预测与通路富集分析</div>
+<div class="product-price">¥28,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("多组分-靶点批量筛选",28000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+<div class="product-card">
+<div class="product-cat">AI虚拟筛选</div>
+<div class="product-name">ADMET成药性评估</div>
+<div class="product-desc">从12个维度对候选成分进行评分排序，自动过滤低成药性分子</div>
+<div class="product-price">¥15,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("ADMET成药性评估",15000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+<div class="product-card">
+<div class="product-cat">AI虚拟筛选</div>
+<div class="product-name">干湿实验闭环迭代</div>
+<div class="product-desc">对接LIMS系统，通过强化学习持续优化预测模型</div>
+<div class="product-price">¥45,000 <span>起/年</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("干湿实验闭环迭代",45000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+</div>
+<h2 style="font-size:24px;font-weight:800;margin-top:50px;margin-bottom:8px">类器官检测</h2>
+<p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">类器官检测服务列表</p>
+<div class="product-grid">
+<div class="product-card">
+<div class="product-cat">类器官检测</div>
+<div class="product-name">定制化类器官构建</div>
+<div class="product-desc">支持肝、肾、心、肿瘤等多组织类器官的标准化构建</div>
+<div class="product-price">¥68,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("定制化类器官构建",68000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+<div class="product-card">
+<div class="product-cat">类器官检测</div>
+<div class="product-name">高通量药效-毒性评价</div>
+<div class="product-desc">96样本平行实验，实时监测药效与毒性指标</div>
+<div class="product-price">¥35,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("高通量药效-毒性评价",35000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+<div class="product-card">
+<div class="product-cat">类器官检测</div>
+<div class="product-name">种属差异桥接分析</div>
+<div class="product-desc">人源-动物源模型平行对照，算法校正种属差异</div>
+<div class="product-price">¥22,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("种属差异桥接分析",22000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+</div>
+<h2 style="font-size:24px;font-weight:800;margin-top:50px;margin-bottom:8px">临床转化</h2>
+<p style="color:var(--text-muted);font-size:14px;margin-bottom:16px">临床转化服务列表</p>
+<div class="product-grid">
+<div class="product-card">
+<div class="product-cat">临床转化</div>
+<div class="product-name">多模态临床前数据整合</div>
+<div class="product-desc">统一接入AI预测、类器官实验、动物实验等多源数据</div>
+<div class="product-price">¥38,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("多模态临床前数据整合",38000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+<div class="product-card">
+<div class="product-cat">临床转化</div>
+<div class="product-name">智能患者招募</div>
+<div class="product-desc">大模型解析病历数据，精准匹配临床试验入排标准</div>
+<div class="product-price">¥58,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("智能患者招募",58000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+<div class="product-card">
+<div class="product-cat">临床转化</div>
+<div class="product-name">IND申报辅助</div>
+<div class="product-desc">内置NMPA/FDA申报模板，自动生成申报资料框架</div>
+<div class="product-price">¥88,000 <span>起/项目</span></div>
+<button class="btn btn-primary" style="width:100%;justify-content:center;font-size:14px;padding:12px" onclick='addToCart("IND申报辅助",88000)'><i class="fas fa-cart-plus"></i> 加入购物车</button>
+</div>
+</div>
+</div></section>
+<footer class="footer"><div class="container">
+<div class="footer-bottom"><p>&copy; 2024 臻芯智药 · 中药创新药数智研发平台</p>
+<div class="footer-socials"><a href="#"><i class="fa-brands fa-weixin"></i></a><a href="#"><i class="fa-brands fa-weibo"></i></a></div>
+</div></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="js/main.js"></script>
+</body></html>
