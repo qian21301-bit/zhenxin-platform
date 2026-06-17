@@ -14,15 +14,42 @@
 <div class="qr-card">
 <div class="qr-title"><i class="fas fa-qrcode" style="color:var(--secondary)"></i> 扫码访问平台</div>
 <p class="qr-desc">使用手机扫描二维码，随时随地访问臻芯智药平台</p>
-<div class="qr-box" id="qrcode"></div>
+<div class="qr-box" id="qrcode" style="cursor:pointer" onclick="window.open(window.location.protocol+'//'+window.location.host,'_blank')"></div>
 <div class="qr-url" id="currentUrl">正在检测地址...</div>
 <button class="qr-btn" id="copyUrlBtn"><i class="fas fa-copy"></i> 复制链接</button>
+<a href="/" class="btn btn-primary" style="display:inline-flex;margin-bottom:16px;padding:12px 28px;justify-content:center"><i class="fas fa-globe"></i> 打开网站首页</a>
 <div class="qr-steps">
 <div class="qr-step"><span class="qr-step-num">1</span> 打开手机相机或扫码工具</div>
 <div class="qr-step"><span class="qr-step-num">2</span> 扫描上方二维码</div>
 <div class="qr-step"><span class="qr-step-num">3</span> 立即体验臻芯智药平台</div>
+<div class="qr-step"><span class="qr-step-num"><i class="fas fa-mouse-pointer" style="font-size:12px"></i></span> 或在电脑上 <a href="/" style="color:var(--secondary);text-decoration:underline">直接进入网站</a></div>
 </div></div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="js/main.js"></script>
-<script>setTimeout(function(){var u=window.location.href;document.getElementById("currentUrl").textContent=u;if(typeof generateQR!=="undefined"){generateQR(u,"qrcode")}else{new QRCode(document.getElementById("qrcode"),{text:u,width:180,height:180,colorDark:"#0a1628",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H})}},500)</script>
+<script>
+setTimeout(function(){
+  var u = window.location.href;
+  // Get root URL (remove /qr.html)
+  var rootUrl = window.location.protocol + "//" + window.location.host;
+  document.getElementById("currentUrl").textContent = rootUrl;
+
+  // Set direct link
+  var link = document.getElementById("directLink");
+  if (link) link.href = "/";
+
+  // Generate QR
+  var el = document.getElementById("qrcode");
+  if (el && typeof QRCode !== "undefined") {
+    el.innerHTML = "";
+    new QRCode(el, {
+      text: rootUrl,
+      width: 180,
+      height: 180,
+      colorDark: "#0a1628",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  }
+}, 500)
+</script>
 </body></html>
