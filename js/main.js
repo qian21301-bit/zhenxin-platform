@@ -2,6 +2,9 @@
 
 // Navbar scroll effect
 document.addEventListener("DOMContentLoaded", function() {
+  document.querySelectorAll("[data-current-year]").forEach(function(el) {
+    el.textContent = new Date().getFullYear()
+  })
   const navbar = document.querySelector(".navbar")
   if (navbar) {
     window.addEventListener("scroll", function() {
@@ -42,7 +45,7 @@ document.addEventListener("DOMContentLoaded", function() {
   window.addEventListener("scroll", checkReveal)
 
   // Smooth scroll for anchor links
-  document.querySelectorAll("a[href^="#"]").forEach(function(anchor) {
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
     anchor.addEventListener("click", function(e) {
       e.preventDefault()
       var target = document.querySelector(this.getAttribute("href"))
@@ -82,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function() {
   function renderCart() {
     const container = document.getElementById("cartItems")
     const totalEl = document.getElementById("cartTotal")
-    if (\!container) return
+    if (!container) return
     if (cart.length === 0) {
       container.innerHTML = "<div class=\"empty-cart\"><i class=\"fas fa-shopping-cart\"></i><p>购物车是空的</p></div>"
       if (totalEl) totalEl.textContent = "¥0"
@@ -199,7 +202,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
 // QR Code generation function
 function generateQR(text, elementId) {
-  if (typeof QRCode \!== "undefined") {
+  if (typeof QRCode !== "undefined") {
     new QRCode(document.getElementById(elementId), {
       text: text,
       width: 180,
@@ -215,8 +218,8 @@ function generateQR(text, elementId) {
 document.addEventListener("DOMContentLoaded", function() {
   setTimeout(function() {
     var footerQr = document.getElementById("footerQr");
-    if (footerQr && typeof QRCode \!== "undefined") {
-      var url = window.location.protocol + "//" + window.location.host;
+    if (footerQr && typeof QRCode !== "undefined") {
+      var url = "https://qian21301-bit.github.io/zhenxin-platform/";
       new QRCode(footerQr, {
         text: url,
         width: 100,
