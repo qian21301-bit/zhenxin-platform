@@ -3,208 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>臻芯智药 · 扫码访问</title>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<link rel="stylesheet" href="css/style.css">
+<title>臻芯智药 - 二维码</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
-.qr-page {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-.qr-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-lg);
-  padding: 48px;
-  text-align: center;
-  max-width: 420px;
-  width: 100%;
-}
-.qr-title {
-  font-size: 24px;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.qr-desc {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-bottom: 32px;
-}
-.qr-box {
-  background: #fff;
-  padding: 24px;
-  border-radius: var(--radius);
-  display: inline-block;
-  margin-bottom: 24px;
-}
-#qrcode canvas, #qrcode img {
-  display: block;
-  margin: 0 auto;
-}
-.qr-url {
-  font-size: 12px;
-  color: var(--text-muted);
-  word-break: break-all;
-  margin-bottom: 16px;
-  padding: 8px;
-  background: rgba(0,0,0,0.3);
-  border-radius: 8px;
-}
-.qr-btn {
-  padding: 12px 24px;
-  background: var(--secondary);
-  color: var(--primary);
-  border: none;
-  border-radius: var(--radius-sm);
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: var(--transition);
-}
-.qr-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(0,212,255,0.3);
-}
-.qr-steps {
-  text-align: left;
-  margin-top: 24px;
-}
-.qr-step {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-.qr-step-num {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--secondary-dim);
-  color: var(--secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 700;
-  flex-shrink: 0;
-}
-/* Timer bar */
-.timer-bar {
-  width: 100%;
-  height: 3px;
-  background: var(--card-border);
-  border-radius: 2px;
-  margin-top: 20px;
-  overflow: hidden;
-}
-.timer-bar-inner {
-  height: 100%;
-  background: var(--secondary);
-  border-radius: 2px;
-  width: 100%;
-  animation: shrink 5s linear forwards;
-}
-@keyframes shrink {
-  from { width: 100%; }
-  to { width: 0%; }
-}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:24px; background:#f5f5f5; font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; }
+.card { background:#fff; border-radius:20px; padding:48px; text-align:center; box-shadow:0 10px 40px rgba(0,0,0,0.1); max-width:420px; width:100%; }
+h1 { font-size:28px; color:#0a1628; margin-bottom:4px; }
+.sub { color:#666; font-size:14px; margin-bottom:24px; }
+.qr-wrap { background:#fff; padding:20px; border-radius:12px; display:inline-block; border:2px dashed #ddd; margin-bottom:16px; }
+#qrcode canvas, #qrcode img { display:block; width:220px; height:220px; }
+.url { font-size:11px; color:#999; word-break:break-all; margin-bottom:20px; padding:10px; background:#f9f9f9; border-radius:8px; }
+.btn { display:inline-flex; align-items:center; gap:8px; padding:12px 24px; background:#0a1628; color:#fff; border:none; border-radius:10px; font-size:15px; font-weight:600; cursor:pointer; transition:all .3s; }
+.btn:hover { background:#00d4ff; color:#0a1628; }
+.tip { font-size:12px; color:#aaa; margin-top:12px; }
+@media (max-width:480px) { .card { padding:32px 20px; } }
 </style>
 </head>
 <body>
-
-<nav class="navbar"><div class="container nav-container">
-<div class="nav-logo"><div class="nav-logo-icon">臻</div><span>臻芯智药</span></div>
-<div class="nav-links">
-<a href="index.html">首页</a><a href="mall.html">商城</a><a href="qr.html" class="active">扫码访问</a>
+<div class="card">
+  <h1>臻芯智药</h1>
+  <p class="sub">扫码进入平台</p>
+  <div class="qr-wrap" id="qrcode"></div>
+  <div class="url" id="urlDisplay">https://qian21301-bit.github.io/zhenxin-platform/</div>
+  <button class="btn" id="downloadBtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a1 1 0 0 1 1 1v6.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L7 8.586V2a1 1 0 0 1 1-1zM2 13a1 1 0 0 1 1 1h10a1 1 0 0 1 1-1H2z"/></svg> 下载二维码图片</button>
+  <p class="tip">右键点击二维码 → 另存为图片</p>
 </div>
-<button class="nav-toggle"><span></span><span></span><span></span></button>
-</div></nav>
-
-<section class="qr-page">
-<div class="qr-card">
-  <div class="qr-title"><i class="fas fa-qrcode" style="color:var(--secondary)"></i> 扫码访问平台</div>
-  <p class="qr-desc">使用手机扫描二维码，或在电脑上直接访问首页</p>
-
-  <div class="qr-box" id="qrcode"></div>
-
-  <div class="qr-url" id="currentUrl">加载中...</div>
-
-  <button class="qr-btn" id="copyUrlBtn"><i class="fas fa-copy"></i> 复制链接</button>
-  <a href="/" class="btn btn-primary" style="display:inline-flex;margin-top:8px;padding:12px 28px;justify-content:center;margin-left:6px"><i class="fas fa-globe"></i> 进入首页</a>
-
-  <div class="qr-steps">
-    <div class="qr-step"><span class="qr-step-num">1</span> 打开手机相机扫码</div>
-    <div class="qr-step"><span class="qr-step-num">2</span> 自动跳转平台首页</div>
-    <div class="qr-step"><span class="qr-step-num">3</span> 随时随地访问臻芯智药</div>
-  </div>
-
-  <div class="timer-bar"><div class="timer-bar-inner"></div></div>
-  <p style="font-size:12px;color:var(--text-muted);margin-top:8px" id="countdown">5 秒后自动进入首页...</p>
-</div>
-</section>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-(function() {
-  var baseUrl = window.location.protocol + "//" + window.location.hostname;
-  // Add the pathname up to the first folder (GitHub Pages repo name)
-  var pathParts = window.location.pathname.split("/");
-  // pathParts[0] = "", pathParts[1] = "zhenxin-platform" or similar
-  var repoPath = "";
-  for (var i = 1; i < pathParts.length; i++) {
-    if (pathParts[i] === "qr.html") break;
-    if (pathParts[i]) {
-      repoPath = repoPath + "/" + pathParts[i];
-    }
-  }
-  var siteUrl = baseUrl + repoPath + "/";
-
-  // Show the URL
-  document.getElementById("currentUrl").textContent = siteUrl;
-
-  // Generate the QR code pointing to the SITE (not qr.html)
-  var qrEl = document.getElementById("qrcode");
-  if (qrEl && typeof QRCode !== "undefined") {
-    new QRCode(qrEl, {
-      text: siteUrl + "index.html",
-      width: 200,
-      height: 200,
-      colorDark: "#0a1628",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.H
-    });
-  }
-
-  // Copy URL button
-  document.getElementById("copyUrlBtn").addEventListener("click", function() {
-    navigator.clipboard.writeText(siteUrl).then(function() {
-      var btn = document.getElementById("copyUrlBtn");
-      btn.innerHTML = '<i class="fas fa-check"></i> 已复制！';
-      setTimeout(function() {
-        btn.innerHTML = '<i class="fas fa-copy"></i> 复制链接';
-      }, 2000);
-    });
-  });
-
-  // Auto redirect after 5 seconds
-  var seconds = 5;
-  var countdownEl = document.getElementById("countdown");
-  var timer = setInterval(function() {
-    seconds--;
-    if (seconds > 0) {
-      countdownEl.textContent = seconds + " 秒后自动进入首页...";
-    } else {
-      clearInterval(timer);
-      window.location.href = siteUrl;
-    }
-  }, 1000);
-})();
+var siteUrl = "https://qian21301-bit.github.io/zhenxin-platform/";
+new QRCode(document.getElementById("qrcode"), { text:siteUrl, width:220, height:220, colorDark:"#0a1628", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.H });
+document.getElementById("downloadBtn").onclick = function() {
+  var qrCanvas = document.querySelector("#qrcode canvas");
+  var qrImage = document.querySelector("#qrcode img");
+  if (!qrCanvas && !qrImage) { alert("请稍候，二维码生成中..."); return; }
+  var canvas = document.createElement("canvas"); canvas.width=500; canvas.height=600;
+  var ctx = canvas.getContext("2d");
+  ctx.fillStyle="#fff"; ctx.fillRect(0,0,500,600);
+  ctx.strokeStyle="#00d4ff"; ctx.lineWidth=4; ctx.strokeRect(6,6,488,588);
+  ctx.fillStyle="#0a1628"; ctx.font="bold 34px 'PingFang SC','Microsoft YaHei',sans-serif"; ctx.textAlign="center"; ctx.fillText("臻芯智药",250,60);
+  ctx.font="16px 'PingFang SC','Microsoft YaHei',sans-serif"; ctx.fillStyle="#666"; ctx.fillText("扫码进入平台",250,90);
+  ctx.drawImage(qrImage || qrCanvas,70,120,360,360);
+  ctx.font="13px monospace"; ctx.fillStyle="#999"; ctx.fillText(siteUrl,250,530);
+  var link=document.createElement("a"); link.download="臻芯智药-二维码.png"; link.href=canvas.toDataURL("image/png"); link.click();
+};
 </script>
-
 </body>
 </html>
